@@ -1,4 +1,5 @@
 import { HttpException, Injectable } from '@nestjs/common';
+import bcrypt from 'bcrypt';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
@@ -9,15 +10,20 @@ export class UsersService {
 
   async create(createUserDto: CreateUserDto) {
     const user = await this.prisma.user.findUnique({
-      where: {
-        email: createUserDto.email,
-      },
+      where: { email: createUserDto.email },
     });
+
     if (user) {
-      throw new HttpException('User with this email already exists', 400);
+      throw new HttpException('Usuario com esse email já existe', 400);
     }
+
+    const hashPassword: string = await bcrypt.hash(createUserDto.password, 10);
+
     return this.prisma.user.create({
-      data: createUserDto,
+      data: {
+        ...createUserDto,
+        password: hashPassword,
+      },
     });
   }
 
@@ -27,26 +33,27 @@ export class UsersService {
 
   findOne(id: number) {
     return this.prisma.user.findUnique({
-      where: {
-        id,
-      },
+      where: { id },
     });
   }
 
   async update(id: number, updateUserDto: UpdateUserDto) {
+    if (updateUserDto.password) {
+      const hashPassword: string = await bcrypt.hash(
+        updateUserDto.password,
+        10,
+      );
+      updateUserDto.password = hashPassword;
+    }
     return this.prisma.user.update({
-      where: {
-        id,
-      },
+      where: { id },
       data: updateUserDto,
     });
   }
 
   async remove(id: number) {
     return this.prisma.user.delete({
-      where: {
-        id,
-      },
+      where: { id },
     });
   }
 }

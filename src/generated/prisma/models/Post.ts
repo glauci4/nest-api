@@ -188,7 +188,7 @@ export type PostGroupByOutputType = {
   title: string
   content: string | null
   published: boolean | null
-  authorId: number | null
+  authorId: number
   _count: PostCountAggregateOutputType | null
   _avg: PostAvgAggregateOutputType | null
   _sum: PostSumAggregateOutputType | null
@@ -219,7 +219,7 @@ export type PostWhereInput = {
   title?: Prisma.StringFilter<"Post"> | string
   content?: Prisma.StringNullableFilter<"Post"> | string | null
   published?: Prisma.BoolNullableFilter<"Post"> | boolean | null
-  authorId?: Prisma.IntNullableFilter<"Post"> | number | null
+  authorId?: Prisma.IntFilter<"Post"> | number
   author?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
@@ -228,7 +228,7 @@ export type PostOrderByWithRelationInput = {
   title?: Prisma.SortOrder
   content?: Prisma.SortOrderInput | Prisma.SortOrder
   published?: Prisma.SortOrderInput | Prisma.SortOrder
-  authorId?: Prisma.SortOrderInput | Prisma.SortOrder
+  authorId?: Prisma.SortOrder
   author?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -240,7 +240,7 @@ export type PostWhereUniqueInput = Prisma.AtLeast<{
   title?: Prisma.StringFilter<"Post"> | string
   content?: Prisma.StringNullableFilter<"Post"> | string | null
   published?: Prisma.BoolNullableFilter<"Post"> | boolean | null
-  authorId?: Prisma.IntNullableFilter<"Post"> | number | null
+  authorId?: Prisma.IntFilter<"Post"> | number
   author?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
@@ -249,7 +249,7 @@ export type PostOrderByWithAggregationInput = {
   title?: Prisma.SortOrder
   content?: Prisma.SortOrderInput | Prisma.SortOrder
   published?: Prisma.SortOrderInput | Prisma.SortOrder
-  authorId?: Prisma.SortOrderInput | Prisma.SortOrder
+  authorId?: Prisma.SortOrder
   _count?: Prisma.PostCountOrderByAggregateInput
   _avg?: Prisma.PostAvgOrderByAggregateInput
   _max?: Prisma.PostMaxOrderByAggregateInput
@@ -265,7 +265,7 @@ export type PostScalarWhereWithAggregatesInput = {
   title?: Prisma.StringWithAggregatesFilter<"Post"> | string
   content?: Prisma.StringNullableWithAggregatesFilter<"Post"> | string | null
   published?: Prisma.BoolNullableWithAggregatesFilter<"Post"> | boolean | null
-  authorId?: Prisma.IntNullableWithAggregatesFilter<"Post"> | number | null
+  authorId?: Prisma.IntWithAggregatesFilter<"Post"> | number
 }
 
 export type PostCreateInput = {
@@ -280,7 +280,7 @@ export type PostUncheckedCreateInput = {
   title: string
   content?: string | null
   published?: boolean | null
-  authorId?: number | null
+  authorId: number
 }
 
 export type PostUpdateInput = {
@@ -295,7 +295,7 @@ export type PostUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   published?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  authorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  authorId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type PostCreateManyInput = {
@@ -303,7 +303,7 @@ export type PostCreateManyInput = {
   title: string
   content?: string | null
   published?: boolean | null
-  authorId?: number | null
+  authorId: number
 }
 
 export type PostUpdateManyMutationInput = {
@@ -317,7 +317,7 @@ export type PostUncheckedUpdateManyInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   published?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  authorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  authorId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type PostListRelationFilter = {
@@ -410,14 +410,6 @@ export type NullableBoolFieldUpdateOperationsInput = {
   set?: boolean | null
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type PostCreateWithoutAuthorInput = {
   title: string
   content?: string | null
@@ -464,7 +456,7 @@ export type PostScalarWhereInput = {
   title?: Prisma.StringFilter<"Post"> | string
   content?: Prisma.StringNullableFilter<"Post"> | string | null
   published?: Prisma.BoolNullableFilter<"Post"> | boolean | null
-  authorId?: Prisma.IntNullableFilter<"Post"> | number | null
+  authorId?: Prisma.IntFilter<"Post"> | number
 }
 
 export type PostCreateManyAuthorInput = {
@@ -552,7 +544,7 @@ export type $PostPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     title: string
     content: string | null
     published: boolean | null
-    authorId: number | null
+    authorId: number
   }, ExtArgs["result"]["post"]>
   composites: {}
 }
